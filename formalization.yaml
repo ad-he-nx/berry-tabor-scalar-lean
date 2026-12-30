@@ -1,0 +1,335 @@
+version: v0.4
+project:
+  name: A Proof of the Scalar Berry–Tabor Conjecture
+  description: |-
+    Berry and Tabor predicted Poisson statistics for the unfolded energy levels of generic integrable systems. This formalization treats scalar semiclassical operators on a closed smooth manifold of dimension d ≥ 2. Fix a family of invariant tori and prescribe the lower symbol coefficients as smooth functions of finite jets of the Hamiltonian. For a prevalent set of smooth Hamiltonians constant on the tori, the Hessian in the action variables is nonsingular almost everywhere and the energy distribution on the covered region is absolutely continuous.
+
+    Fix one such Hamiltonian as h decreases to zero. For every self-adjoint scalar realization satisfying the local symbol and kernel conditions, count the eigenvalues in an admissible band with multiplicity. Their number times hᵈ tends to the phase volume of the band. Unfold the levels using the phase volume below each energy divided by hᵈ. Relative to a uniformly chosen origin in any fixed positive-length subinterval of the phase-volume range scaled by h⁻ᵈ, the levels converge in law to a Poisson point process of intensity one. The proportion of consecutive gaps exceeding t tends to exp(−t) for every t ≥ 0.
+
+    A fixed band remains admissible under sufficiently small perturbations if its entire inverse image lies in the covered region and the background Hamiltonian takes a value in the interior of the band. When a quantization is given throughout a neighborhood of the background, a compactly supported law on perturbations gives these spectral limits almost surely.
+
+    For a separate family of shifted Fourier multipliers on the flat torus, the formalization gives a Poisson limit in every character sector of every finite group of translations by N-torsion points. Each sector uses the full band and divides the unfolded coordinates by the group order Nᵈ.
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.SP
+  - math-ph
+  - math.PR
+  msc2020:
+  - 81Q20
+  - 58J50
+  - 58J40
+  - 60G55
+  - 37J35
+sources:
+- title: A Proof of the Scalar Berry–Tabor Conjecture
+  authors:
+  - Adam Henriksson
+  location: paper.pdf
+  id: doi:10.5281/zenodo.25783520
+  type: paper
+  relationship: formalizes
+  note: >-
+    Zenodo version 2, 30 December 2026. Section 1, p. 1, Theorem 1 and (1)–(3).
+    Sections 2 and 3 specify the torus cover, prevalence and scalar
+    realization. Corollary 2 appears on p. 3. Section 8, p. 10, gives
+    Proposition 3 for finite translation groups. Page 11 identifies the
+    Lean proofs and explains the role of AI tools.
+  author_endorsement: participated
+  license: CC-BY-4.0
+- title: Poisson statistics for prevalent integrable Hamiltonians in the semiclassical limit
+  authors:
+  - Adam Henriksson
+  location: Zenodo, Berry_Tabor_v3.pdf, 29 December 2026
+  id: doi:10.5281/zenodo.25763804
+  type: paper
+  relationship: background
+  note: >-
+    Zenodo version 1. Earlier draft on the scalar semiclassical prediction with a fixed
+    Hamiltonian and prevalence along a fixed foliation. The mathematical
+    statements selected here follow the revised paper.
+  license: CC-BY-4.0
+- title: Level clustering in the regular spectrum
+  authors:
+  - M. V. Berry
+  - M. Tabor
+  location: Proceedings of the Royal Society of London A 356 (1977), 375–394
+  id: doi:10.1098/rspa.1977.0140
+  type: paper
+  relationship: background
+  note: >-
+    Source of the prediction on local statistics in integrable systems.
+    Sections 1–3 of the preprint specify the scalar setting and the meaning
+    of genericity used here. Reference [1].
+- title: Spectral Asymptotics in the Semi-Classical Limit
+  authors:
+  - M. Dimassi
+  - J. Sjöstrand
+  location: London Mathematical Society Lecture Note Series 268, Cambridge University Press, 1999
+  id: doi:10.1017/CBO9780511662195
+  type: book
+  relationship: background
+  note: Semiclassical spectral estimates discussed in Section 4. Reference [2].
+- title: The Analysis of Linear Partial Differential Operators IV. Fourier Integral Operators
+  authors:
+  - Lars Hörmander
+  location: Springer, 2009, Chapter XXV
+  id: doi:10.1007/978-3-642-00136-9
+  type: book
+  relationship: background
+  note: Fourier integral operators in the construction of local oscillatory functions. Reference [3].
+- title: 'Prevalence: a translation-invariant “almost every” on infinite-dimensional spaces'
+  authors:
+  - Brian R. Hunt
+  - Tim Sauer
+  - James A. Yorke
+  location: Bulletin of the American Mathematical Society 27 (1992), 217–238
+  id: doi:10.1090/S0273-0979-1992-00328-2
+  type: paper
+  relationship: background
+  note: >-
+    Transverse measures in Section 2, equation (4). The perturbations
+    here have support in the closure of the prescribed region. See also
+    the addendum in volume 28 (1993), 306–307, doi:10.1090/S0273-0979-1993-00396-3.
+    Reference [4].
+- title: Random Measures, Theory and Applications
+  authors:
+  - Olav Kallenberg
+  location: Springer, 2017, Chapter 4
+  id: doi:10.1007/978-3-319-41598-7
+  type: book
+  relationship: background
+  note: Laplace functionals and convergence of random measures in Section 7. Reference [5].
+- title: Values of ternary quadratic forms at integers and the Berry-Tabor conjecture for 3-tori
+  authors:
+  - Wooyeon Kim
+  - Jens Marklof
+  - Matthew Welsh
+  location: arXiv:2601.03209v2 (2026)
+  id: https://arxiv.org/abs/2601.03209v2
+  type: paper
+  relationship: background
+  note: Two-point statistics for three-dimensional tori, discussed in Section 1. Reference [6].
+- title: Poissonian pair correlations for the three-particle Sutherland model
+  authors:
+  - Christopher Lutsko
+  location: arXiv:2609.03112v1 (2026)
+  id: https://arxiv.org/abs/2609.03112v1
+  type: paper
+  relationship: background
+  note: Pair correlation for a desymmetrized spectrum at fixed total momentum. Reference [7].
+- title: Poisson law for the number of lattice points in a random strip with finite area
+  authors:
+  - Péter Major
+  location: Probability Theory and Related Fields 92 (1992), 423–464
+  id: doi:10.1007/BF01274263
+  type: paper
+  relationship: background
+  note: Earlier Poisson limits for lattice counts in thin regions. Reference [8].
+- title: Distribution modulo one and Ratner’s theorem
+  authors:
+  - Jens Marklof
+  location: Equidistribution in Number Theory, An Introduction, NATO Science Series II 237 (2007), 217–244, Theorem 2.2
+  id: doi:10.1007/978-1-4020-5404-4_11
+  type: paper
+  relationship: background
+  note: Relation between empty intervals and consecutive spacings in Section 7. Reference [9].
+- title: On the method of bounded differences
+  authors:
+  - Colin McDiarmid
+  location: Surveys in Combinatorics, 1989, London Mathematical Society Lecture Note Series 141, 148–188
+  id: doi:10.1017/CBO9781107359949.008
+  type: paper
+  relationship: background
+  note: Concentration of integrated tests under independent variations in Section 6. Reference [10].
+- title: Poisson local statistics for almost every Hamiltonian in a Gaussian action ensemble
+  authors:
+  - Y. T. Miah
+  location: Hexagon 2612.08544v1, 26 December 2026, Lemma 6.2
+  id: https://hexagonmath.org/pdf/2612.08544v1
+  type: paper
+  relationship: adapts
+  note: >-
+    Section 7, p. 9, adapts the finite-interval argument from empty intervals
+    to gaps, allowing repeated levels and levels at the endpoints. Section 1
+    also discusses the Gaussian ensemble of strictly convex action Hamiltonians
+    in dimension at least four. Reference [11].
+- title: On the Poisson Limit Theorems of Sinai and Major
+  authors:
+  - Nariyuki Minami
+  location: Communications in Mathematical Physics 213 (2000), 203–247
+  id: doi:10.1007/s002200000236
+  type: paper
+  relationship: background
+  note: Poisson limits for counts of lattice points in random strips. Reference [12].
+- title: On level clustering in regular spectra
+  authors:
+  - Nariyuki Minami
+  location: RIMS Kôkyûroku 1156 (2000), 113–130, Proposition 3
+  type: paper
+  relationship: background
+  note: Relation between the empty-interval distribution and the gap law in Section 7. Reference [13].
+- title: Invariant tori, effective stability, and quasimodes with exponentially small error terms II. Birkhoff normal forms
+  authors:
+  - G. Popov
+  location: Annales Henri Poincaré 1 (2000), 249–279
+  id: doi:10.1007/PL00001005
+  type: paper
+  relationship: background
+  note: Quantum normal forms near invariant tori. Reference [14].
+- title: Poisson distribution in a geometric problem
+  authors:
+  - Ya. G. Sinai
+  location: Dynamical Systems and Statistical Mechanics, Advances in Soviet Mathematics 3 (1991), 199–214
+  id: doi:10.1090/advsov/003/08
+  type: paper
+  relationship: background
+  note: Geometric Poisson limit for lattice points cited in Section 1. Reference [15].
+- title: Quantum Birkhoff Normal Form in the σ-Bruno-Rüssmann non-resonant condition
+  authors:
+  - Huanhuan Yuan
+  - Yixian Gao
+  - Yong Li
+  location: arXiv:2501.05041v2 (2026), Section 3
+  id: https://arxiv.org/abs/2501.05041v2
+  type: paper
+  relationship: background
+  note: Construction of quantum normal forms near invariant tori. Reference [16].
+related_formalizations:
+- id: https://zenodo.org/records/25783520
+  relationship: adapts
+  note: >-
+    The direct source is Adam Henriksson’s BerryTabor-Scalar.zip accompanying
+    the revised manuscript. The selected proof modules were ported from
+    Lean 4.34.1 to 4.37.1. ClassicalPoisson.lean and SectorExample.lean
+    supply the scalar and sector results. The library treats the full classical
+    symbol by reduction in ClassicalRealization.lean to the finite
+    expansion theorem in ScalarEndToEnd.lean. The separate Extension Draft.zip
+    in the same Zenodo record is omitted from this project.
+- id: https://zenodo.org/records/25763804
+  relationship: other
+  note: >-
+    The 29 December 2026 archive Berry_Tabor_v3.zip includes an earlier
+    PairBounds.lean. That file also occurs in the revised source archive.
+    It lies outside the modules imported for this comparison.
+- id: https://zenodo.org/records/25773988
+  relationship: builds-on
+  note: >-
+    Berry-5.zip, 30 December 2026, proves a toroidal case and records
+    a conditional statement for general phase spaces. The revised archive
+    retains 729 of its 750 Lean files unchanged. This record also contains
+    Spectral_Laws.zip.
+- id: https://zenodo.org/records/25774635
+  relationship: builds-on
+  note: >-
+    Berry-Extended.zip, 30 December 2026, identifies the remaining operator
+    estimates on entire action tori. The revised archive retains 1,054 of
+    its 1,059 Lean files unchanged and adds the general scalar result under
+    the explicit hypotheses of Section 3.
+- id: https://zenodo.org/records/25774876
+  relationship: other
+  note: >-
+    Spectral_Laws.zip, 30 December 2026, is also deposited with Berry-5.zip.
+    Its Poisson Spectra and Invariant Tori development shares 729
+    byte-identical Lean files with the revised archive. The additional
+    applications in that project are outside this comparison.
+status:
+  scope: >-
+    The four comparison statements cover the cotangent model for a measured
+    position atlas, Theorem 1 for full classical symbols, Corollary 2 for a
+    fixed band and a prescribed quantization, and Proposition 3 for the
+    annular family on the flat torus. The supporting library also proves
+    the common Borel set formulation of prevalence, Theorem 1 with a fixed
+    quantization, and the finite expansion versions of Theorem 1 and
+    Corollary 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+fidelity:
+  divergences: |-
+    The dimension is written as n + 2. A measured position atlas records a smooth positive density on a compact manifold without boundary. The cotangent model supplies the phase space with normalized Liouville volume. In the open, nonempty, relatively compact region W, the canonical action-angle charts cover W up to measure zero and tori that meet coincide. The variation space consists of smooth functions constant on these tori and supported in the closure of W.
+
+    In scalar_classical, each neighborhood of zero admits a compactly supported probability law chosen before the background Hamiltonian. For each fixed background the exceptional set is null simultaneously for all admissible realizations, bands and origin intervals. It may depend on the background. The supporting theorem PositionAtlas.classical_borel supplies the common Borel set of equation (4). No conclusion for a prescribed Hamiltonian or a specified finite-dimensional family follows from prevalence alone.
+
+    The scalar result requires self-adjointness, ellipticity, the left-symbol estimates, domain conditions and measurable rapidly decaying error kernels of Section 3. Coefficient j may use its own finite jet order. The proof truncates the expansion through order 9d + 8 and derives the norm bound of order h^(9d + 9). The comparison states the local half-density insertion formula almost everywhere. Existence of an operator realizing arbitrary coefficients is a separate question.
+
+    The entire inverse image of the closed band must lie in W and have positive phase volume. Every level in the band is retained with its eigenspace multiplicity, even when the origin is sampled in a smaller interval. Only the origin is random once the Hamiltonian and realization are fixed. The gap proportion counts all consecutive pairs, including ties. The limit is through all positive h tending to zero.
+
+    In scalar_classical_band the background f and band [a,b] are fixed before the probability law is chosen. The inverse image of the band under f lies in W and f attains some value strictly between a and b. The given quantization must realize the rule for every perturbation in a neighborhood of zero. A smaller neighborhood preserves the band conditions. Almost surely the number of levels tends to infinity and every enumeration with multiplicities satisfies (1)–(3).
+
+    Proposition 3 concerns H(p) = |p|² + v(p) with v smooth, real and zero outside 1 < |p|² < 4. A single prevalent set works for all positive integers N, characters, shifts depending on h and bands 1 < a < b < 4. Sector multiplicities use the Fourier eigenvalue equation and the translation character in Haar L². Every sector eigenspace in the band is finite-dimensional for every positive h. The uniform origin ranges over the full unfolded band with scale (Nh)⁻ᵈ. For every admissible enumeration, originLaw converges weakly to Poisson.unitLaw on locally finite counting measures with the vague topology. These are marginal limits with no claim of independence between sectors.
+
+    The direct check of the torus kernel in Section 3 and the comparison with a smooth unfolding in Section 9 are written arguments outside the Lean formalization. The paper’s phase-volume unfolding is used throughout. The result gives no general high-energy limit for a single operator.
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: >-
+      The preprint reports AI assistance with the research, programs and
+      a manuscript draft. It credits GPT-6.3 Astra with the main AI
+      contributions to the proof.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: >-
+      OpenAI Codex (GPT-6) adapted the selected library modules to Lean
+      4.37.1 and Mathlib revision 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+      It prepared the comparison statements and proofs, including the
+      half-density and character-sector formulations, and the documentation,
+      verification workflow and submission metadata.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+review:
+  status: self-assessed
+  notes: The preprint reports that the results have not been independently reviewed.
+alignment:
+  namespace: BerryTabor
+  statements:
+  - source: >-
+      Sections 1–3, pp. 1–3. The cotangent bundle and its normalized phase
+      volume from a measured position atlas, with period-one angles and
+      momentum equal to the usual cotangent coordinate divided by 2π.
+    lean: BerryTabor.Canonical.Unity.cotangent_model
+    module: Solution
+    status: proved
+  - source: >-
+      Section 1, p. 1, Theorem 1 and equations (1)–(3), with the prevalence
+      and full classical symbol hypotheses of Sections 2 and 3. Regularity,
+      absolute continuity, band enumeration and count, unit Poisson limit
+      and exponential tail for consecutive spacings.
+    lean: BerryTabor.Canonical.Unity.scalar_classical
+    module: Solution
+    status: proved
+  - source: >-
+      Section 3, pp. 3–4, Corollary 2. A compactly supported law on
+      perturbations preserves the fixed band conditions almost surely.
+      For the prescribed quantization the level count diverges and the
+      limits (1)–(3) hold.
+    lean: BerryTabor.Canonical.Unity.scalar_classical_band
+    module: Solution
+    status: proved
+  - source: >-
+      Section 8, p. 10, Proposition 3. Weak convergence to the unit Poisson
+      process in each translation character sector for every shift.
+      Levels are counted with sector multiplicity and unfolded using
+      the phase volume divided by the group order and by hᵈ.
+    lean: BerryTabor.Annular.annular_poisson
+    module: Solution
+    status: proved

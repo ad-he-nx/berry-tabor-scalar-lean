@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[margin=26mm,top=26.75mm,bottom=30mm,headheight=16pt,headsep=7mm,footskip=8.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern}
+\usepackage[no-math]{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\headingfont{Open Sans Semibold}
+\usepackage{microtype,xcolor,titlesec,fancyhdr}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{183653}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{ink}{HTML}{172432}
+\definecolor{pale}{HTML}{ADC4CE}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Adam Henriksson},
+ pdftitle={A Proof of the Scalar Berry–Tabor Conjecture}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{14.4}{17}\selectfont\color{navy}}{\thesection.}{.57em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6.5pt}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{navy}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{6.5pt plus 1pt minus 1pt}{.5em}
+\setlength{\parindent}{12pt}
+\setlength{\parskip}{1.7pt plus .6pt minus .3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\running}[1]{{\sffamily\fontsize{10}{11}\selectfont\color{navy}#1}}
+\newcommand{\pagenum}{{\sffamily\fontsize{10}{11}\selectfont\color{teal}\thepage}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\pagenum}
+\fancyhead[RE]{\running{A Proof of the Scalar Berry–Tabor Conjecture}}
+\fancyhead[LO]{\running{A Proof of the Scalar Berry–Tabor Conjecture}}
+\renewcommand{\headrule}{{\color{pale}\hrule height .4pt width\headwidth}}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\pagenum}\renewcommand{\headrule}{}}
+\newtheoremstyle{result}{6pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.38em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\paper}[2]{\href{#1}{\emph{#2}}}
+\newcommand{\formal}[1]{{\small\ttfamily #1}}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{1}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\thispagestyle{first}
+\begingroup\centering
+\vspace*{-2.9pt}
+{\headingfont\fontsize{17.065}{21}\selectfont\color{navy}A Proof of the Scalar\\Berry–Tabor Conjecture\par}
+\vspace{14pt}
+{\fontsize{12.2}{14.2}\selectfont\color{navy}Adam Henriksson\par}
+{\sffamily\fontsize{10}{12.5}\selectfont\color{teal}Revised December 30, 2026\par}
+\endgroup
+\vspace{21pt}
+
+{\fontsize{10.84}{13.75}\selectfont
+\noindent\textbf{\fontsize{10.64}{13.75}\selectfont\color{navy}Abstract.}\enspace
+Berry and Tabor predicted that the unfolded levels of a generic integrable system have Poisson statistics. We prove a scalar version of this prediction in dimension $d\ge 2$. We fix a family of invariant tori in the cotangent bundle of a closed manifold. The lower symbol coefficients are prescribed smooth functions of finite jets of the Hamiltonian. For a prevalent set of smooth Hamiltonians constant on the tori, the unfolded eigenvalues about a uniform origin converge in law to a Poisson point process of intensity one. The proportion of consecutive gaps longer than $t$ tends to $e^{-t}$ for every $t\ge 0$. We keep the Hamiltonian fixed as $h\downarrow0$. For a family of Fourier multipliers on a flat torus, the same process limit holds in each character sector of the group of translations by $N$-torsion points, for every $N\ge1$. We present a computer-assisted proof, verified in Lean. The results have not been independently reviewed.\par}
+\vspace{3pt}
+\section{Introduction}
+Suppose an unfolded band contains $m\ge2$ levels. If we sample the consecutive gaps uniformly, each has probability $1/(m-1)$. If we choose a point uniformly in the band, the chance of hitting a given gap is proportional to its length. We record all levels relative to this random point. This gives a point-process formulation of the prediction of Berry and Tabor~\cite{bt}. In Section~\ref{sec:gaps} we recover the distribution of the $m-1$ gaps.
+
+Let $M$ be a closed smooth manifold of dimension $d\ge 2$ and let $\mu$ be Liouville volume on $T^*M$, normalized as in Section~\ref{sec:geometry}. Fix a nonempty relatively compact open set $W\subset T^*M$ covered, up to a null set, by action-angle charts. We consider smooth real Hamiltonians $H$ constant on the tori in these charts. For a self-adjoint scalar quantization $P_h$ of $H$ as in Section~\ref{sec:operator}, put
+\[
+ F(E)=\mu\{H\le E\},\qquad \eps=h^d,\qquad \overline N_h(E)=F(E)/\eps .
+\]
+We take a band $J=[a,b]$ such that $H^{-1}(J)\subset W$ and $\mu(H^{-1}(J))>0$. Write $\lambda_1(h)\le\cdots\le\lambda_{m_h}(h)$ for the eigenvalues in $J$, repeated according to the dimensions of their eigenspaces. Put $y_i=F(\lambda_i(h))$ and $x_i=y_i/\eps$.
+
+\begin{theorem}\label{thm:main}
+Fix the torus charts and the coefficient functions of Section~\ref{sec:operator}. For a prevalent set of Hamiltonians $H$, the Hessian in the action variables is nonsingular almost everywhere in each chart and $H_*(\mu|_W)$ is absolutely continuous. For every scalar realization $P_h$ and every band $J$ as above, the list of eigenvalues exists and is finite for all sufficiently small $h>0$, and
+\begin{equation}\label{eq:count}
+ \eps m_h\longrightarrow F(b)-F(a)>0 .
+\end{equation}
+For $F(a)\le u<v\le F(b)$ fixed, let $X_h$ be uniform on $[u/\eps,v/\eps]$. Then
+\begin{equation}\label{eq:main}
+ \sum_{i=1}^{m_h}\delta_{x_i-X_h}\ \Longrightarrow\ \mathrm{Pois}(\dd x)
+ \qquad(h\downarrow0)
+\end{equation}
+where the laws converge weakly for the vague topology on locally finite counting measures on $\R$. For every $t\ge0$,
+\begin{equation}\label{eq:gaps}
+ \frac{\#\{1\le i<m_h:x_{i+1}-x_i>t\}}{m_h-1}\longrightarrow e^{-t}.
+\end{equation}
+\end{theorem}
+
+Only the origin $X_h$ is random in \eqref{eq:main}. The interval $[u,v]$ may be the whole of $[F(a),F(b)]$. Even when it is smaller, we keep all the levels of $J$ in the sum.
+
+The levels of the Laplacian on a flat square torus are proportional to $|n|^2$ and have many repetitions. Varying the side lengths of a box gives a much smaller family than varying a smooth function of the actions. A prevalent set in our space need not meet a prescribed finite-dimensional family. Kim, Marklof and Welsh~\cite{kmw} study two-point statistics for three-dimensional tori. Lutsko~\cite{lutsko} proves Poissonian pair correlation for the desymmetrized three-particle Sutherland spectrum at fixed total momentum and Diophantine coupling.
+
+Sinai~\cite{sinai}, Major~\cite{major} and Minami~\cite{minami} studied Poisson limits for lattice points in random strips. For levels $H(hn)$, counting points in a short energy interval amounts to counting lattice sites in a thin strip about a level surface. Miah~\cite{miah} proves Poisson statistics for the grid values $H(n/N)$ in a Gaussian ensemble of strictly convex action Hamiltonians in dimension $d\ge4$. For the operators considered here, even the first correction, of order $h$, can exceed the mean spacing. We retain the corrections when estimating how often two levels fall in the same window.
+
+\section{The family of Hamiltonians}\label{sec:geometry}
+Use angles of period one and put $p=\xi/(2\pi)$ for the usual cotangent coordinate $\xi$. Then
+\[
+ \T^d=\R^d/\Z^d,\qquad
+ \mathrm d\mu=\mathrm d x\dd p=(2\pi)^{-d}\dd x\dd\xi .
+\]
+An action-angle chart is an injective map $\Phi_i:\T^d\times D_i\to W$, where $D_i\subset\R^d$ is open. Its projection to $M$ is continuous. In each position chart its position and momentum $(q,p)$ are smooth and satisfy
+\[
+  \sum_{\ell=1}^d \mathrm d q_\ell\wedge \mathrm d p_\ell
+     =\sum_{\ell=1}^d \mathrm d\theta_\ell\wedge \mathrm d I_\ell .
+\]
+We require that two chart tori which meet coincide and that the images of the charts cover $W$ up to a set of $\mu$-measure zero. Integrating out the angle gives $\dd I$ in each chart. We need no global choice of angles or action origins.
+
+Let $\Hh$ be the space of smooth real functions on $T^*M$ constant on each torus. Denote the closure of $W$ by $K_W$. Our perturbations belong to
+\[
+ \V=\{v\in\Hh:\supp v\subseteq K_W\},\qquad K_W=\operatorname{cl}(W).
+\]
+For the smooth compact-open topology we test convergence of all derivatives on compact sets after composition with every smooth map from a Euclidean space into $T^*M$.
+
+\paragraph{Prevalence}
+We use the transverse measures of Hunt, Sauer and Yorke~\cite{hsy} with perturbations in $\V$. There is a Borel set $\mathcal B\subset\Hh$ on which the conclusions of Theorem~\ref{thm:main} hold. Every neighborhood $U_0$ of zero in $\V$ contains a compact set supporting a probability measure $\nu$ for which
+\begin{equation}\label{eq:probe}
+ \nu\{v:f+v\in\mathcal B\}=1\qquad\text{for every } f\in\Hh .
+\end{equation}
+The measure is the same for every $f$, though the exceptional set of $v$ may depend on $f$. For $H=f+v$ in $\mathcal B$ the conclusions hold for every admissible band and every fixed origin interval. No measurable choice of quantization is needed.
+
+\section{Quantization}\label{sec:operator}
+Fix a smooth positive density $m$ on $M$ and a covering by position charts. In a chart in which $\dd m=w(x)^2\dd x$, let $Uu$ be $u/w$ in the chart, extended by zero to $M$. Thus $\|Uu\|_{L^2(M,m)}=\|u\|_2$ for functions supported in the chart. This is the half-density convention.
+
+\paragraph{The local symbol}
+For the finite expansion put $L=9d+9$, and fix integers $k\ge0$ and $N\ge L-1$. In each position chart prescribe smooth complex functions $c_j(x,p,z)$, $1\le j\le N$, defined for all momenta $p$ and all $k$-jets $z$. The jet includes the value of the function and its derivatives in both position and momentum. A coefficient may be independent of $z$. Write $H_i$ for the expression of $H$ in this chart. We require a single left symbol in the chart of the form
+\begin{equation}\label{eq:symbol}
+ a_h(x,p)=H_i(x,p)+\sum_{j=1}^N h^j c_j(x,p,J^k H_i(x,p))+h^{N+1}b_h(x,p)
+\end{equation}
+for all sufficiently small $h\ge0$. At zero the formula just sets $a_0=H_i$.
+
+Choose an order $r>0$ for the chart. On every compact set of positions there must be constants $A>0$ and $c\ge0$ such that
+\[
+ \ip p^r\le A(H_i(x,p)+c),\qquad \ip p=(1+|p|^2)^{1/2}.
+\]
+Multiply $H_i$, any of the displayed coefficients, or $b_h$ by a smooth position cutoff compactly supported in the chart, and extend by zero. The resulting symbol $s_h$ must be smooth with polynomial growth of each derivative for each small $h$. For each multi-index $\alpha$ we require, uniformly for sufficiently small $h$,
+\[
+ |\partial_x^\alpha s_h|\le C_\alpha\ip p^r,\qquad
+ |\partial_p\partial_x^\alpha s_h|\le C_\alpha\ip p^{r-1}.
+\]
+The functions $c_j$ are fixed throughout the family. The estimates and the remainder may depend on $H$, and we require no continuity of $b_h$ in $h$.
+
+\paragraph{The action on functions}
+Suppose $P_h$ is self-adjoint on $L^2(M,m)$ for all sufficiently small $h>0$. For smooth compactly supported cutoffs $\rho,\chi$ in the chart with $\chi=1$ near $S=\supp\rho$, take $u$ to be any Schwartz function supported in $S$. We require that $Uu\in\operatorname{dom}P_h$ and
+\begin{align}
+ \|P_hUu-U\op_h(\chi a_h)u\|_{L^2(M,m)}
+       &\le C_{\rho,\chi} h^L\|u\|_2,\label{eq:test}\\
+ \op_h(s)u(x)&=\int_{\R^d} e^{2\pi i x\cdot t}s(x,ht)\widehat u(t)\dd t .\notag
+\end{align}
+We take the negative sign in the Fourier transform. One constant and one upper bound on $h>0$ must work for all these $u$. In particular, \eqref{eq:test} estimates the error outside the chart as well. A realization of the finite rule is an operator family satisfying these conditions in every chart of the covering.
+
+\paragraph{A full classical symbol}
+Alternatively, suppose we have \eqref{eq:symbol} at every order $N$ for positive $h$, with the same symbol and coefficients and the indicated estimates at each order. Coefficient $j$ may now use its own finite jet order $k_j$. For each pair $\rho,\chi$ suppose the difference on the left of \eqref{eq:test}, before taking its norm, is given almost everywhere by
+\[
+ \int_S R_h(x,y)u(y)\dd y,\qquad
+ \sup_{x\in M,\ y\in S}|R_h(x,y)|\le D_s h^s
+\]
+for each integer $s\ge0$ and sufficiently small $h>0$. We retain self-adjointness, ellipticity and the domain condition. The measurable kernel and the threshold for the formula are independent of $u$. By Cauchy–Schwarz the norm is at most $D_s h^s m(M)^{1/2}|S|^{1/2}\|u\|_2$. Taking $s=L$, $N=L-1$ and $k=\max_{1\le j\le N} k_j$ gives the finite rule after filling in the values at zero.
+
+The existence of a realization is a separate question. Self-adjointness and changes of coordinates impose restrictions on the lower coefficients. In particular, changing from Weyl symbols to left symbols can change the first correction. The following form of Theorem~\ref{thm:main} is convenient when a quantization $Q$ is given on a whole family.
+
+\begin{corollary}\label{cor:band}
+Let $f\in\Hh$, $f^{-1}([a,b])\subset W$ and $a<f(z_0)<b$ for some $z_0$. Suppose $Q(f+v)$ realizes the prescribed rule for every $v$ in a neighborhood $U_0$ of zero in $\V$. There is a probability measure supported on a compact subset of $U_0$ for which almost every $v$ gives $H=f+v$ with $H^{-1}([a,b])\subset W$ and $\mu(H^{-1}([a,b]))>0$. For $Q(H)$ we have $m_h\to\infty$ and \eqref{eq:count}--\eqref{eq:gaps}.
+\end{corollary}
+\begin{proof}
+The compact set $K_W\setminus W$ has image under $f$ disjoint from $[a,b]$. A sufficiently small uniform perturbation preserves this separation and keeps the value at $z_0$ in $(a,b)$. Every variation vanishes outside the closure of $W$. Thus $H^{-1}([a,b])$ lies in $W$ and contains an open set of positive volume. Apply \eqref{eq:probe} in this smaller neighborhood and use Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{An example on the torus}
+Take $M=\T^d$ with unit Haar density, $W=\{(x,p):1<|p|^2<4\}$, $f(p)=|p|^2$ and $J=[2,3]$. The tori are given by fixing $p$. Here the variations are smooth functions $v(p)$ supported in the closed annulus. They vanish on both boundary spheres by continuity. With $H=f+v$ put
+\[
+ Q_h(H)e_n=H(hn)e_n,\qquad e_n(x)=e^{2\pi i n\cdot x},\quad n\in\Z^d .
+\]
+This is self-adjoint on the domain $\{u\in L^2:\sum_n|H(hn)\widehat u(n)|^2<\infty\}$, which contains all smooth functions. In translation charts $r=2$, the symbol is $H$ and all the lower coefficients vanish. The estimates follow from compact support of $v$.
+
+To check the kernel condition, use small cubes whose closures lie in larger injective cubes. The term $|p|^2$ acts by $-h^2\Delta/(4\pi^2)$ and has no error. If $V$ is the inverse Fourier transform of $v$, the other term has kernel
+\[
+ h^{-d}\sum_{n\in\Z^d}V((x-y+n)/h),
+\]
+as one sees by taking Fourier coefficients. In the chart subtract the term with $n=0$ multiplied by $\chi(x)$. For $y\in S$ all remaining displacements are bounded away from zero wherever their factors are nonzero. This also holds outside the chart, where we keep the whole sum, since $S$ has positive distance from the complement of the chart. With bounded representatives, the large displacements grow at least linearly in $|n|$. A Schwartz estimate of order $D>d+s$ bounds the error by $C_Dh^{D-d}\sum_n(1+|n|)^{-D}=O(h^s)$. Thus one quantization works throughout the family. Corollary~\ref{cor:band} makes no prediction for the unperturbed Laplacian. We consider translation symmetries in Section~\ref{sec:sector}.
+
+\section{From the operator to the action variables}\label{sec:packets}
+We outline the proof of Theorem~\ref{thm:main}. To compare the approximate levels with the eigenvalues, we need an upper bound on the number of eigenvalues in $J$ and a matching that respects multiplicities. We give the bound here and the matching in Section~\ref{sec:match}.
+
+\paragraph{Counting eigenvalues from above}
+Ellipticity and a finite covering of $M$ make the sublevel sets of $H$ compact. A smooth partition with $\sum_i\rho_i^2=1$ localizes the $L^2$ norm. On the subspace of supported tests the error in \eqref{eq:test} is linear and bounded. Extend it to the closure by continuity and to the Hilbert space by orthogonal projection. The partition also puts smooth global tests in the operator domain.
+
+Localize on nested windows and take Fourier series on a larger cell. The position cutoffs allow periodization, and we estimate terms with separated supports before summing over modes. The correction of order $h$ in \eqref{eq:symbol} may have the same momentum order $r$ as $H_i$. To obtain the elliptic estimate, use the rapid decay of the localized Fourier matrix in the difference of the mode indices. Commuting a frequency regularizer past the matrix introduces the difference of its values at the two indices. Estimating this difference first gives the gain in order in the commutator. The remaining small multiple of the graph norm can then be absorbed on the left.
+
+For an orthonormal family in the band, the sum of the squared norms of the localized vectors equals the size of the family. Counting Fourier modes in enlarged phase regions and using the elliptic estimate outside them gives a finite count. For fixed $s,\delta>0$ and all sufficiently small $h$,
+\[
+ \bigl(s^2-\delta(1+\max\{|a|,|b|\}^2)\bigr)\eps m_h
+ \le s^2\mu\{a-3s\le H\le b+3s\}.
+\]
+Take the upper limit as $h\downarrow0$, then let $\delta\downarrow0$ and finally $s\downarrow0$. Continuity of volume from above gives
+\begin{equation}\label{eq:upper}
+ \limsup_{h\downarrow0}\eps m_h\le \mu(H^{-1}(J)).
+\end{equation}
+For background on semiclassical spectral estimates see Dimassi and Sjöstrand~\cite{ds}.
+
+\paragraph{Local phases}
+Restrict a torus chart to a small action ball. The periods of the canonical one-form on the basic cycles fix the additive constants in the actions. On the angular cover the difference of the pulled-back one-form and the normalized action form has a primitive. Its change under a translation fixes the corresponding change in phase.
+
+Over a compact subset of the action ball use finitely many local representations in mixed coordinates. Small linear shears give nondegenerate projections. In passing from one position chart to another we keep track of the density and the signature of the transverse Hessian. The resulting fourth roots of unity give the Maslov twist. With these factors the local expressions have the same angular character at the sites $I=h(n+\alpha)$, $n\in\Z^d$, for a shift $\alpha$ fixed on this action ball. See Hörmander~\cite[Ch.~XXV]{hor} for Fourier integral operators, and Popov~\cite{pop} and Yuan, Gao and Li~\cite[Sec.~3]{ygl} for the construction of quantum normal forms near invariant tori.
+
+\paragraph{Approximation in the range}
+Let $A_h$ map angular Fourier modes to the localized oscillatory functions just constructed. We call these functions packets. Write $H_B(I)$ for the Hamiltonian in the action chart. Stationary phase gives expansions for the three matrices
+\[
+ A_h^*A_h,\qquad A_h^*P_hA_h,\qquad (P_hA_h)^*P_hA_h ,
+\]
+understood as pairings of columns. A partition in the angle variables, with the phases chosen above, gives leading symbols $1$ and $H_B(I)$ for the first two matrices on the inner chart.
+
+To apply $P_h$ to a packet, write it as a superposition of localized plane waves. The left symbol is evaluated at the scaled frequency. Closedness of $P_h$ allows us to integrate the equations for these waves in its graph. Cauchy–Schwarz on the compact momentum sets controls the loss in passing from an error for one wave to an operator estimate. The orders used below are
+\[
+ K=3d+4,\qquad D_0=d+2K=7d+8,\qquad L=D_0+(d+1)+d .
+\]
+The last two terms in $L$ allow for the Fourier sums and the superposition.
+
+The mixed matrix alone does not control the component of $P_hA_h$ orthogonal to the range of $A_h$. To estimate this component, choose an input to $A_h$ whose image has the same leading data as the column in question. Subtracting that image from the column gives a difference with zero leading data. After putting the local expressions on overlapping charts in the same phase, one can divide this difference by $h$ and obtain another localized packet. Iteration gives bounded approximating inputs through the required order. This step is what allows an approximate eigenvector of the action matrix to give one for $P_h$.
+
+\paragraph{Dependence on the Hamiltonian}
+The probability argument will change $H_B$ on one small cube at a time. We need to know that this leaves the lower action coefficients unchanged on the other cubes.
+
+Fix $h$ and the two modes in a mixed matrix entry. As a function of the test symbol, this entry is continuous and real-linear on the space of smooth functions with a fixed compact support. Subtract the coefficients already recovered, divide by the next power of $h$ and pass to a limit along moving lattice sites. The Banach–Steinhaus theorem on this complete test space gives continuity of the new coefficient. Rapid Fourier estimates give a smooth angular series. Self-adjointness ensures that taking the real part of this series retains the required mixed coefficients.
+
+Suppose two action profiles agree at $I$ through order $k+4D_0$. Before the normal form calculation, their test symbols then agree through order $4D_0$ over the torus. The difference of the compressed columns is $O(h^{D_0})$ at every site within $O(h)$ of $I$. Nearby sites matter because the entry joining $n$ to $n+\ell$ samples the midpoint $h(n+\alpha+\ell/2)$. Measured in units of $h$, its displacement from $I$ need not go to zero. Finite differences at adjacent sites, with this displacement retained, recover equality of the coefficients through order $D_0-1$. A smooth local section of the jet map expresses them as smooth functions of a finite jet of $H_B$. The normal form calculation preserves finite-jet dependence, although the order of the jet may increase.
+
+\section{Approximate eigenvalues and multiplicities}\label{sec:match}
+On a small cube where $\omega=\nabla H_B$ is a local coordinate, remove the nonconstant angular terms to finite order. Fix $\kappa>0$ and $\tau=d+2$. Let $\chi$ be a smooth even function, zero on $[-1,1]$ and one outside $(-2,2)$. If $q_\ell$ is the Fourier coefficient at mode $\ell$ of the term under consideration, use the Hermitian generator with coefficients
+\[
+ \frac{\chi_\ell q_\ell}{i\,\ell\cdot\omega},\qquad
+ \chi_\ell=\chi\big((\ell\cdot\omega)|\ell|^\tau/\kappa\big),
+\]
+with value zero when $\ell\cdot\omega=0$. Multiplication by $i$ gives the skew generator. For fixed $\kappa$ rapid Fourier decay absorbs the polynomial growth in $|\ell|$ of the derivatives of the regularized reciprocal. If $C_b$ is the angular average at step $b$, the diagonal levels are
+\begin{equation}\label{eq:levels}
+ L_h(I)=H_B(I)+\sum_{b=1}^{K-1}h^b C_b(I).
+\end{equation}
+Each step uses differentiation, multiplication and angular operations at a fixed action. Thus for fixed cutoff the $C_b$ are again smooth functions of finite jets of the action profile, prescribed before choosing the perturbation.
+
+Put $R=h^{-1/(\tau+3)}$. Discard any site at which
+\[
+ |\ell\cdot\omega|\,|\ell|^\tau\le3\kappa
+ \quad\text{for some } \ell\in\Z^d,\quad 0<|\ell|\le R .
+\]
+Changing to frequency coordinates and thickening the slabs by lattice cells bounds the discarded mass, with weight $\eps$ per site, by $O(\kappa+hR^d)$ on fixed compact chart pieces. The shift $h\ell/2$ of the midpoint changes the weighted divisor by at most $O(hR^{\tau+2})=o(1)$. Thus the retained sites clear the cutoff for small $h$. For $|\ell|>R$ use rapid decay.
+
+Choose the cubes in compact parts of the open band. On the retained sites the approximate eigenvectors have residuals $O(h^K)$ and their synthesis map has lower bound $1/2$. Project each vector onto the spectral interval of radius $h^{d+1}$ about its own level in \eqref{eq:levels}. For $N_h=O(h^{-d})$ vectors, the change in the synthesis map has norm at most
+\[
+ C\sqrt{N_h}\,h^{K-(d+1)}=o(1).
+\]
+Consequently the projected vectors are linearly independent. For any subfamily the union of its intervals therefore contains at least as many eigenvalues, counted with multiplicity, as there are vectors in that subfamily. Hall's marriage theorem gives a matching to distinct labels. For instance, if three intervals coincide, the common spectral subspace has dimension at least three. The three eigenvalues need not be distinct.
+
+By \eqref{eq:upper} the unmatched mass is bounded, up to a vanishing error, by the omitted phase volume and the discarded mass. The matched energies differ by at most $h^{d+1}=o(\eps)$. We calculate the law of all levels in \eqref{eq:levels} before using the matching.
+
+\clearpage
+\section{The probability of finding a level in a short interval}\label{sec:local}
+Choose a finite family $\mathcal D$ of disjoint rational action cubes of the same side inside the selected charts. Choose the axes so that the last coordinate derivative of $H_B$ is positive and bounded away from zero on each cube $B$. Fix a positive rational cutoff $\kappa$ in the construction of the coefficients $C_b$. Let $\Lambda_{B,h}$ be the shifted lattice sites in $B$ and write
+\[
+ \rho_{\mathcal D}(E)\dd E=\sum_{B\in\mathcal D}(H_B)_*(\mathbf1_B\dd I).
+\]
+For $\varphi\ge0$ continuous of compact support on $\R$ put $g=1-e^{-\varphi}$ and $G=\int_\R g(x)\dd x$. For every integrable weight $w_0$ we claim
+\begin{equation}\label{eq:local}
+ \int_\R w_0(E)\exp\!\left(-\sum_{B\in\mathcal D}\ \sum_{I\in\Lambda_{B,h}}
+       \varphi\!\left(\frac{L_h(I)-E}{\eps}\right)\right)\dd E
+ \longrightarrow \int_\R w_0(E)e^{-G\rho_{\mathcal D}(E)}\dd E .
+\end{equation}
+The assertion holds simultaneously for these choices, including shifts varying with $h$.
+
+\paragraph{Choice of perturbations}
+Add $t I_i$ or $t|I|^2/2$ on an inner cube, cutting off smoothly in a larger chart. The changes in $\partial_i H_B$ and in the Hessian are respectively $t$ and $t$ times the identity. At each action only finitely many $t$ make the respective derivative or determinant zero. Integrate first in $t$ and then in the action. Slicing in a direction of nonzero derivative gives absolute continuity of the energy measure. Smaller cubes in the regular regions exhaust the band up to arbitrarily small phase volume.
+
+Normalize each cube to $[0,1]^d$, with coordinate $z$. If its side is $b_0$, the lattice spacing in these coordinates is $\eta=h/b_0$. At each sufficiently large integer scale $j$ divide the cube into cells $Q$ of side $r\asymp j^{-2}$. Let $\chi_Q$ be smooth, supported inside $Q$ and equal to one except in a collar of width $O(j^{-3})$. With $z_Q$ the center of $Q$, add
+\begin{equation}\label{eq:variation}
+ A\chi_Q(z)\big(s_Q+v_Q\cdot(z-z_Q)\big),\qquad A=a_0 2^{-j/4},
+\end{equation}
+where $a_0>0$ is fixed for this perturbation. The scalar coefficients are independent with a common smooth density supported in $[-1,1]$. Each derivative of the cutoffs grows at most polynomially in $j$. The series and all its derivatives converge uniformly, so the map from the compact parameter space into $\V$ is continuous. Taking $a_0$ small puts the support of the law in any prescribed neighborhood of zero.
+
+A countable subcover by action-angle charts, rational cubes and rational cutoffs suffice. For these countably many choices take independent perturbations supported in balls about zero with summable radii in a complete translation-invariant metric. Their sum converges uniformly on the product of the compact supports. For each choice, condition on the other perturbations and absorb their sum into the background $f$. Intersect the resulting Borel sets to obtain \eqref{eq:probe}.
+
+\paragraph{One site}
+Take $2^{-j-1}<\eta\le2^{-j}$ and condition on all scales except $j$. Discard the collars. Their total lattice mass tends to zero, since their relative width is $O(j^{-1})$ and the lattice spacing is $o(r)$. On the cores, locality gives independence between cells. Since the entire layer tends to zero uniformly in $C^1$, a positive lower bound on the last derivative persists, with half the bound, for all choices at scale $j$ once $j$ is large.
+
+For a fixed site, the derivative of \eqref{eq:levels} with respect to $s_Q$ is $A+O(h)$. To contribute to the sum of $g((L_h(I)-E)/\eps)$, the site must have energy within $O(A)$ of $E$ before adding this layer. Its conditional probability of contributing is $O(\eps/A)$. Slicing in the direction of positive derivative bounds the expected contribution of one core by $O(r^{d-1})$ up to a vanishing lattice error.
+
+Averaging in $s_Q$ smooths the energy measure on scale $A$. Translation in energy, variation across a lattice cell and clipping at the faces cost $O(\eps/A^2)$, $O(h/A^2)$ and $O(h/(Ar))$, respectively. All tend to zero. The exposed layer tends to zero in $C^1$, so changing variables on each slice gives $L^1$ convergence of the projected densities.
+
+Thus the sum of the conditional means tends to $G\rho_{\mathcal D}$ in $L^1$ on compact energy intervals, and the largest core mean tends to zero. We still need to bound the probability that a single core contributes more than one level.
+
+\paragraph{Two sites in the same core}
+For two sites at distance comparable with $S$, choose a coordinate in which they differ by at least a constant times $S$. Vary $s_Q$ and the slope in this coordinate. Map these two parameters to the first level and the level difference divided by $S$. For the leading affine map the inverse matrix has norm $O(A^{-1})$. On a core, $L_h-H_B$ and its first derivatives in these parameters are $O(h)$ in the spatial $C^1$ norm, by the finite-jet formula. Their differences at the two sites are $O(hS)$, so after division by $S$ the derivative error is still $O(h)=o(A)$. Consequently the probability that both levels lie in a window of width $O(\eps)$ about $E$ is at most
+\[
+ C\frac{\eps^2}{A^2 S}.
+\]
+These energies $E$ lie in an interval of length $O(A)$, giving an integrated bound $C\eps^2/(AS)$ per pair.
+
+There are $O(\eps^{-1})$ first sites. For a fixed first site, the transverse coordinates of the second range over a region of size $O(S^{d-1})$. A simultaneous hit requires the unperturbed energies to differ by $O(AS)$, since the constant cancels and the slope contributes $O(AS)$. Here $\eps=O(AS)$ for $S\gtrsim h$. Slicing and including one lattice spacing at the boundary gives at most $O(\eps^{-1} S^{d-1}(AS+h))$ possible partners in the shell. Summing the integrated bounds gives
+\[
+ C\sum_{h\lesssim S\lesssim r}^{\rm dyadic}
+       \left(S^{d-1}+\frac hA S^{d-2}\right)
+ \le C'\left(r^{d-1}+\frac hA(1+|\log h|)\right)=o(1).
+\]
+This is where $d\ge2$ enters. In dimension two the second sum costs one term per dyadic shell.
+
+Within a core let $g_i$ be the value of $g$ at the rescaled level. By the Bonferroni inequalities,
+\[
+ 0\le \sum_i g_i-\Big(1-\prod_i(1-g_i)\Big)\le\sum_{i<j}g_i g_j.
+\]
+The two-site estimate controls the integral of the right side. Multiplying over independent cores and using the vanishing maximum of their means gives the exponential in \eqref{eq:local} for the conditional average.
+
+\paragraph{One Hamiltonian for the whole limit}
+For a bounded weight, changing the variables in one cell changes the integral by $O(r^d)$. Each affected site contributes over a set of energies of length $O(\eps)$ and there are $O(r^d/\eps)$ such sites. The sum of squared bounds is $O(r^d)$. McDiarmid's inequality~\cite{mc} therefore bounds the probability of a fixed positive deviation by $2\exp(-c/r^d)$. This is summable even after taking meshes for the spacing and shifts with exponentially many points in $j$. One can use mesh width $2^{-j(d+2)}$ for the normalized spacing. Borel–Cantelli and interpolation between mesh points give the limit through all positive $h$. Passing from countable dense tests by approximation gives \eqref{eq:local} for the stated functions and integrable weights.
+
+\section{Unfolding and consecutive gaps}\label{sec:gaps}
+Write $\rho=F'$ almost everywhere on $J$. The measures of the omitted parts of the band tend to zero, so $\rho_{\mathcal D}\to\rho$ in $L^1(J)$ along the exhaustion. We obtain \eqref{eq:local} with the eigenvalues in $J$ in place of the model levels and $\rho\mathbf1_J$ in place of $\rho_{\mathcal D}$. Indeed, for bounded weights, removing one term from the sum costs $O(\eps)$ in the integral. Moving a matched level by at most $h^{d+1}$ changes its rescaled argument by at most $h$. Uniform continuity of $\varphi$ and the bounded rescaled count make the total cost of these moves $o(1)$. Now use Section~\ref{sec:match}, first letting $h$ tend to zero for fixed cubes and cutoff, then taking $\kappa$ small and the omitted volume small. Approximation in $L^1$ removes the bound on the weight.
+
+\paragraph{A uniform origin}
+Sample $E$ in $J$ from the probability measure
+\[
+ \frac{\mathbf1_{\{u\le F(E)\le v\}}}{v-u}\,\dd F(E).
+\]
+Then $F(E)$ is uniform on $[u,v]$. Flat intervals have zero sampling probability. At almost every sampled energy, $0<\rho(E)<\infty$ and, locally uniformly in $z$,
+\[
+ \frac{F(E+\eps z)-F(E)}{\eps}\longrightarrow \rho(E)z .
+\]
+Suppose $\supp\varphi\subset[-R,R]$. Restrict first to $c\le\rho(E)\le C$ with $0<c<C$ and choose $M_0>(R+1)/c$. For $0<\delta<1$, the linear approximation has error at most $\delta$ on $|z|\le M_0$ except on a set of sampling probability $o(1)$. Monotonicity then excludes all more distant levels. Each of the two Laplace tests is between zero and one. Off the exceptional set their integrated difference in absolute value is at most
+\[
+ \frac{2M_0 C}{v-u}\eps m_h\,\omega_\varphi(\delta),
+\]
+where $\omega_\varphi$ is the modulus of continuity. Indeed, each level is within $M_0\eps$ of $E$ on an interval of length at most $2M_0\eps$. Use \eqref{eq:upper} and let $\delta\downarrow0$.
+
+The same estimate allows uniform approximation of $\rho$ on this set by positive simple functions. For a constant dilation $c$ the integral of $1-e^{-\varphi(cx)}$ is $G/c$. Apply \eqref{eq:local} on each piece. In the limit the factor $\rho(E)$ in the exponent cancels. Letting $c\downarrow0$ and $C\uparrow\infty$ gives the Laplace functional
+\[
+ \exp\left(-\int_\R(1-e^{-\varphi(x)})\dd x\right).
+\]
+The Laplace functional criterion for random measures~\cite[Ch.~4]{kal} now gives \eqref{eq:main}.
+
+\paragraph{From empty intervals to gaps}
+For this relation see Minami~\cite[Prop.~3]{minamigap} and Marklof~\cite[Thm.~2.2]{marklof}. We use the finite-interval argument of Miah~\cite[Lemma~6.2]{miah}, allowing repeated levels and levels at the endpoints. Put $\ell=F(b)-F(a)>0$. For $t\ge0$ let $C_h(t)$ be the length of
+\[
+ \bigcup_{i=1}^{m_h}(y_i-\eps t,y_i].
+\]
+Indeed $\eps X_h$ belongs to this union exactly when the translated process has a point in $[0,t)$. Clipping the union to $[F(a),F(b)]$ changes its length by at most $\eps t$. The limiting process almost surely has no point at either prescribed endpoint. Taking the whole origin interval in \eqref{eq:main} and using the Poisson void probability gives
+\[
+ C_h(t)\longrightarrow \ell(1-e^{-t}).
+\]
+Since $C_h(t)\le m_h\eps t$, letting $t\downarrow0$ after taking the lower limit in $h$ gives $\liminf\eps m_h\ge\ell$. The reverse bound follows from \eqref{eq:upper}, proving \eqref{eq:count}. In particular $m_h\to\infty$.
+
+For a nonempty list, adjoining the intervals in order of increasing $y_i$ gives
+\begin{align*}
+ C_h(t)&=\eps t+\sum_{i=1}^{m_h-1}\min\{y_{i+1}-y_i,\eps t\},\\
+ C'_{h,+}(t)&=\eps\bigl(1+\#\{1\le i<m_h:y_{i+1}-y_i>\eps t\}\bigr).
+\end{align*}
+A repeated level adds zero length. By concavity the right derivative lies between the forward and backward secant slopes. Let $h$ tend to zero with the secant length fixed and then let that length tend to zero. We get $C'_{h,+}(t)\to\ell e^{-t}$ for $t>0$. At zero use the forward secant for the lower bound and $C'_{h,+}(0)\le\eps m_h$ for the upper bound. Dividing by $\eps(m_h-1)$ and removing the first term gives \eqref{eq:gaps}. This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Finite translation groups on the torus}\label{sec:sector}
+In the torus example of Section~\ref{sec:operator}, every translation $u(x)\mapsto u(x+y)$ commutes with $Q_h(H)$ for every perturbation $v$. Indeed, it multiplies $e_n$ by $e^{2\pi i n\cdot y}$. This exact symmetry does not force distinct Fourier modes to have equal energies.
+
+Take $H(p)=|p|^2+v(p)$, where $v$ is smooth, real and zero off $1<|p|^2<4$. For an arbitrary shift $\theta:(0,\infty)\to\R^d$ consider the diagonal operator
+\[
+ P_h^\theta e_n=H\big(h(n+\theta(h))\big)e_n .
+\]
+For a positive integer $N$, let $G_N$ be the group of translations by $k/N$ on $\T^d$, with $k\in(\Z/N\Z)^d$. For a character $\chi$ of $G_N$ let
+\[
+ \mathcal H_\chi=\{u\in L^2(\T^d):u(\,\cdot+y)=\chi(y)u
+                         \text{ in }L^2\text{ for every }y\in G_N\}.
+\]
+An eigenvalue $\lambda$ occurs in this sector with multiplicity
+$\dim(\ker(P_h^\theta-\lambda)\cap\mathcal H_\chi)$.
+
+\begin{proposition}\label{prop:sector}
+For a prevalent set of $v$ in the above space, the following holds for every $N\ge1$, every character $\chi$ of $G_N$, every shift $\theta$ and every $1<a<b<4$. Write $\lambda_i^\chi(h)$ for the sector eigenvalues in $[a,b]$ and $F(E)=|\{p:H(p)\le E\}|$. With $X_{h,N}$ uniform on $[F(a),F(b)]/(Nh)^d$,
+\[
+ \sum_i\delta_{F(\lambda_i^\chi(h))/(Nh)^d-X_{h,N}}
+       \ \Longrightarrow\ \mathrm{Pois}(\dd x)
+       \qquad(h\downarrow0).
+\]
+\end{proposition}
+
+\begin{proof}
+First consider the full shifted lattice of spacing $\eta$. For $1<a<b<4$ the preimage of $[a,b]$ lies in the open annulus and is compact. It has positive volume, since $H$ takes the values 1 and 4 on the respective boundary spheres and therefore takes a value in $(a,b)$ along any radius joining them. Use the perturbations of Section~\ref{sec:local} in the momentum variable alone, with supports in the open annulus. The shifted lattice result of Sections~\ref{sec:local} and~\ref{sec:gaps} applies with all corrections zero. Here the levels are the lattice values. For each finite collection of cubes, the boundary of the omitted set has measure zero by absolute continuity of the energy measure and the choice of cubes. Its lattice count times $\eta^d$ therefore tends to its volume, uniformly in the shift. Let this volume decrease to zero. This proves the full-band law at spacing $\eta$ for a prevalent set of $v$, simultaneously for all the indicated bands and all shifts depending on $\eta$.
+
+Each character has the form $\chi(k/N)=e^{2\pi i r\cdot k/N}$ for some $r\in\Z^d$. Comparing Fourier coefficients shows that $\mathcal H_\chi$ has orthonormal basis $e_{Nm+r}$, $m\in\Z^d$. Put $\eta=Nh$. The energies in this basis are
+\[
+ H\big(h(Nm+r+\theta(h))\big)
+    =H\left(\eta\left(m+\frac{r+\theta(\eta/N)}N\right)\right).
+\]
+This reindexing keeps every occurrence of each level. The shifted lattice law at spacing $\eta$ gives the assertion with $\eta^d=N^dh^d$.
+\end{proof}
+
+The normalization divides the full Weyl count by the order $N^d$ of the group. The result gives a marginal law for each sector. It asserts no independence between sectors. For a general symmetry group one would still have to justify the reduction and the choice of symmetry-preserving perturbations.
+
+\section{Changing the unfolding}\label{sec:comparison}
+Theorem~\ref{thm:main} uses $F/h^d$, which need not be smooth across critical values. We now show when a smooth counting function gives the same limits. The starting point is absolute continuity of $F$ on $J$.
+
+Let $F_h$ be nondecreasing and absolutely continuous on $J$ and assume
+\begin{equation}\label{eq:stability}
+ \Delta_h=\int_J |F_h'(E)-F'(E)|\dd E\longrightarrow0 .
+\end{equation}
+Use the levels $F_h(\lambda_i)/\eps$ and choose the origin uniformly on $[F_h(c),F_h(e)]/\eps$, where $[c,e]\subseteq J$ is fixed and $A=F(e)-F(c)>0$. We claim that the point-process and gap limits in Theorem~\ref{thm:main} are unchanged.
+
+To sample the origin, choose $E\in[c,e]$ with distribution $\dd F_h/(F_h(e)-F_h(c))$ and use $F_h(E)/\eps$. By \eqref{eq:stability}, replacing this distribution on energies by $\dd F/A$ costs $o(1)$ in total variation. Under the latter distribution, $F(E)$ is uniform on $[F(c),F(e)]$.
+
+Take a test function $\varphi\ge0$ supported in $[-R,R]$ as in Section~\ref{sec:local}. Define
+\[
+ B_h(E)=\frac{1}{\eps}\int_{\{y\in J:\,|F(y)-F(E)|\le(R+1)\eps\}}
+               |F_h'(y)-F'(y)|\dd y .
+\]
+For each fixed $y$ the condition in the integral holds with probability at most $2(R+1)\eps/A$. Fubini's theorem therefore gives
+\[
+ \mathbb E B_h(E)\le 2(R+1)\Delta_h/A=o(1).
+\]
+For every level in this enlarged window, the whole interval between it and $E$ satisfies the same condition by monotonicity. Hence
+\[
+ \left|\frac{F_h(\lambda_i)-F_h(E)}{\eps}
+       -\frac{F(\lambda_i)-F(E)}{\eps}\right|\le B_h(E).
+\]
+If $B_h(E)<1$, levels outside the enlarged window cannot enter the test window. Indeed, between such a level and $E$ there is a point at unfolded distance $R+1$ for $F$, and its distance for $F_h$ is greater than $R$.
+
+The expected number of levels in the enlarged window is at most $2(R+1)\eps m_h/A$, bounded by \eqref{eq:count}. Under the common law $\dd F/A$, the two expected Laplace tests therefore differ, for $0<\delta<1$, by at most
+\[
+ \mathbb P\{B_h(E)>\delta\}
+ +\omega_\varphi(\delta)\,2(R+1)\eps m_h/A .
+\]
+Let $h\downarrow0$ and then $\delta\downarrow0$. This proves the point-process assertion.
+
+Write $s_i$ and $s_i^*$ for the gaps with $F$ and $F_h$, respectively. The consecutive energy intervals have disjoint interiors, whence
+\[
+ \frac1{m_h-1}\sum_{i<m_h}|s_i^*-s_i|
+ \le\frac{\Delta_h}{\eps(m_h-1)}\longrightarrow0 .
+\]
+For each $\delta>0$ only a vanishing fraction of gaps can change by more than $\delta$. Squeezing the tails at $t>0$ between those at $t\pm\delta$ gives \eqref{eq:gaps} by continuity. At zero use the lower bound at $\delta$ and the upper bound one.
+
+For example, extend $F'|_J$ by zero, convolve it with a nonnegative smooth approximate identity of width tending to zero, and add $h$. Integrating from $a$ with initial value $F(a)$ gives a smooth strictly increasing $F_h$ satisfying \eqref{eq:stability} by $L^1$ approximation. The estimate concerns the average change in the gaps. It requires no uniform bound on the change in each gap.
+
+\paragraph{Formal proof}
+The Lean proofs use Mathlib. In \formal{BerryTabor.Canonical.Unity.PositionAtlas}, Theorem~\ref{thm:main} is \formal{end\_to\_end} for a finite expansion and \formal{classical} for a full symbol. The corresponding statements of Corollary~\ref{cor:band} are \formal{poisson\_band} and \formal{classical\_band}. Sections~\ref{sec:packets}--\ref{sec:gaps} outline the proof. Proposition~\ref{prop:sector} is \formal{BerryTabor.Sector.annular\_poisson}. The direct check of the torus kernel in Section~\ref{sec:operator} and the comparison in Section~\ref{sec:comparison} are written arguments outside the Lean formalization.
+
+\paragraph{Use of AI tools}
+The research, the programs and a draft of this paper were developed with the assistance of AI models. The main AI contributions to the proof came from GPT-6.3 Astra. The author is responsible for the content.
+
+\begingroup\small
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.2pt plus .6pt}
+\setlength{\parskip}{0pt}
+\bibitem{bt} M. V. Berry and M. Tabor, \paper{https://doi.org/10.1098/rspa.1977.0140}{Level clustering in the regular spectrum}, Proc. Roy. Soc. London Ser. A \textbf{356} (1977), 375--394.
+\bibitem{ds} M. Dimassi and J. Sjöstrand, \paper{https://doi.org/10.1017/CBO9780511662195}{Spectral Asymptotics in the Semi-Classical Limit}, London Math. Soc. Lecture Note Ser. \textbf{268}, Cambridge University Press, Cambridge, 1999.
+\bibitem{hor} L. Hörmander, \paper{https://doi.org/10.1007/978-3-642-00136-9}{The Analysis of Linear Partial Differential Operators IV. Fourier Integral Operators}, Springer, Berlin, 2009.
+\bibitem{hsy} B. R. Hunt, T. Sauer and J. A. Yorke, \paper{https://doi.org/10.1090/S0273-0979-1992-00328-2}{Prevalence: a translation-invariant “almost every” on infinite-dimensional spaces}, Bull. Amer. Math. Soc. \textbf{27} (1992), 217--238. \paper{https://doi.org/10.1090/S0273-0979-1993-00396-3}{Addendum}, ibid. \textbf{28} (1993), 306--307.
+\bibitem{kal} O. Kallenberg, \paper{https://doi.org/10.1007/978-3-319-41598-7}{Random Measures, Theory and Applications}, Springer, Cham, 2017.
+\bibitem{kmw} W. Kim, J. Marklof and M. Welsh, \paper{https://arxiv.org/abs/2601.03209v2}{Values of ternary quadratic forms at integers and the Berry–Tabor conjecture for 3-tori}, arXiv:2601.03209v2, 2026.
+\bibitem{lutsko} C. Lutsko, \paper{https://arxiv.org/abs/2609.03112v1}{Poissonian pair correlations for the three-particle Sutherland model}, arXiv:2609.03112v1, 2026.
+\bibitem{major} P. Major, \paper{https://doi.org/10.1007/BF01274263}{Poisson law for the number of lattice points in a random strip with finite area}, Probab. Theory Related Fields \textbf{92} (1992), 423--464.
+\bibitem{marklof} J. Marklof, \paper{https://doi.org/10.1007/978-1-4020-5404-4_11}{Distribution modulo one and Ratner’s theorem}, in \emph{Equidistribution in Number Theory, An Introduction}, NATO Sci. Ser. II \textbf{237}, Springer, Dordrecht, 2007, 217--244.
+\bibitem{mc} C. McDiarmid, \paper{https://doi.org/10.1017/CBO9781107359949.008}{On the method of bounded differences}, in \emph{Surveys in Combinatorics, 1989}, London Math. Soc. Lecture Note Ser. \textbf{141}, Cambridge University Press, Cambridge, 1989, 148--188.
+\bibitem{miah} Y. T. Miah, \paper{https://hexagonmath.org/2612.08544v1}{Poisson local statistics for almost every Hamiltonian in a Gaussian action ensemble}, Hexagon 2612.08544v1, December 26, 2026.
+\bibitem{minami} N. Minami, \paper{https://doi.org/10.1007/s002200000236}{On the Poisson limit theorems of Sinai and Major}, Comm. Math. Phys. \textbf{213} (2000), 203--247.
+\bibitem{minamigap} N. Minami, \paper{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1156-10.pdf}{On level clustering in regular spectra}, RIMS Kôkyûroku \textbf{1156} (2000), 113--130.
+\bibitem{pop} G. Popov, \paper{https://doi.org/10.1007/PL00001005}{Invariant tori, effective stability, and quasimodes with exponentially small error terms II. Birkhoff normal forms}, Ann. Henri Poincaré \textbf{1} (2000), 249--279.
+\bibitem{sinai} Ya. G. Sinai, \paper{https://doi.org/10.1090/advsov/003/08}{Poisson distribution in a geometric problem}, in \emph{Dynamical Systems and Statistical Mechanics}, Adv. Soviet Math. \textbf{3}, Amer. Math. Soc., Providence, RI, 1991, 199--214.
+\bibitem{ygl} H. Yuan, Y. Gao and Y. Li, \paper{https://arxiv.org/abs/2501.05041v2}{Quantum Birkhoff normal form in the $\sigma$-Bruno–Rüssmann non-resonant condition}, arXiv:2501.05041v2, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

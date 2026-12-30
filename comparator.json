@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BerryTabor.Canonical.Unity.cotangent_model",
+    "BerryTabor.Canonical.Unity.scalar_classical",
+    "BerryTabor.Canonical.Unity.scalar_classical_band",
+    "BerryTabor.Annular.annular_poisson"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
